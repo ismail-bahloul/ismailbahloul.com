@@ -47,7 +47,7 @@ body {
 }
 
 .page {
-  max-width: 540px;
+  max-width: 620px;
   margin: 0 auto;
   padding: clamp(56px, 12vh, 120px) 24px 72px;
 }
