@@ -2,8 +2,8 @@
 
 Page personnelle — **Ismaïl Bahloul**, ingénieur systèmes Linux & DevOps.
 
-Une seule page, monochrome, sans JavaScript : la marque, un profil court, le CV
-en PDF et quatre liens. C'est tout, volontairement.
+Une seule page, monochrome, sans JavaScript : la marque, une courte présentation
+et quelques liens. C'est tout, volontairement.
 
 ## Stack
 

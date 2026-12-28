@@ -13,8 +13,6 @@
 
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
 }
 
 *,
@@ -80,62 +78,30 @@ h1 {
   font-size: 1rem;
 }
 
-/* --- séparateurs --------------------------------------------------------- */
-
-hr {
-  height: 0;
-  border: 0;
-  border-top: 1px solid var(--hair);
-  margin: 44px 0;
-}
-
 /* --- profil -------------------------------------------------------------- */
 
+.profile {
+  margin-top: 44px;
+}
+
 .profile p {
-  margin: 0 0 18px;
-  font-size: 15.5px;
+  margin: 0 0 20px;
 }
 
 .profile p:last-child {
   margin-bottom: 0;
 }
 
-/* --- liens --------------------------------------------------------------- */
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin-top: 44px;
-  font-size: 15px;
+.profile a {
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-.links a {
-  color: var(--muted);
-  text-decoration: none;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--hair);
-  transition: color 0.15s ease, border-color 0.15s ease;
+.profile a:hover {
+  text-decoration-color: var(--fg);
 }
-
-.links a:hover {
-  color: var(--fg);
-  border-color: var(--fg);
-}
-
-.links a.primary {
-  color: var(--fg);
-  border-bottom-color: var(--fg);
-}
-
-.meta {
-  margin: 48px 0 0;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 12.5px;
-}
-
-/* retiré : plus de ligne de statut ni de localisation */
 
 /* --- divers -------------------------------------------------------------- */
 
