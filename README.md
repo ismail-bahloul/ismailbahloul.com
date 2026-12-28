@@ -63,7 +63,7 @@ Le PDF vient du pipeline `job-applier` (RenderCV), pas de ce repo :
 
 ```bash
 # dans job-applier
-./job publish     # rend profiles/cdi-france/cv.yaml et copie le PDF ici
+./job publish     # rend profiles/generaliste/cv.yaml sans téléphone et copie le PDF ici
 ```
 
 Puis commit + push, et le site se reconstruit.
