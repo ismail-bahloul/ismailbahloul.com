@@ -16,6 +16,7 @@ const locales = {
     label: "Français",
     og: "fr_FR",
     job: "Ingénieur systèmes Linux & DevOps",
+    image: "/og.png",
     imageAlt: "Ismaïl Bahloul — ingénieur systèmes Linux & DevOps",
     automation: "Automatisation",
   },
@@ -24,6 +25,7 @@ const locales = {
     label: "English",
     og: "en_US",
     job: "Linux systems & DevOps engineer",
+    image: "/og-en.png",
     imageAlt: "Ismaïl Bahloul — Linux systems & DevOps engineer",
     automation: "Automation",
   },
@@ -86,7 +88,7 @@ const jsonLd = {
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${SITE}/og.png`} />
+    <meta property="og:image" content={`${SITE}${t.image}`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.imageAlt} />
@@ -94,7 +96,7 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${SITE}/og.png`} />
+    <meta name="twitter:image" content={`${SITE}${t.image}`} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

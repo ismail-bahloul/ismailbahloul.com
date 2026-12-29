@@ -33,6 +33,7 @@ npm run preview  # sert dist/ localement
 │   ├── favicon.png
 │   ├── apple-touch-icon.png
 │   ├── og.png              # carte de partage
+│   ├── og-en.png           # la même, en anglais
 │   ├── robots.txt
 │   └── sitemap.xml
 └── src/
