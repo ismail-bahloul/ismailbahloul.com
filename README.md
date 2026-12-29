@@ -2,7 +2,8 @@
 
 Page personnelle — **Ismaïl Bahloul**, ingénieur systèmes Linux & DevOps.
 
-Une seule page, monochrome, sans JavaScript : la marque, une courte présentation
+Une seule page, en français (`/`) et en anglais (`/en/`), monochrome, sans
+JavaScript : la marque, une courte présentation
 et quelques liens. C'est tout, volontairement.
 
 ## Stack
@@ -35,7 +36,8 @@ npm run preview  # sert dist/ localement
 │   └── sitemap.xml
 └── src/
     ├── layouts/Base.astro   # head, SEO, JSON-LD
-    ├── pages/index.astro    # la page
+    ├── pages/index.astro    # la page, en français
+    ├── pages/en/index.astro # la même, en anglais (à tenir à jour ensemble)
     └── styles/global.css    # monochrome, clair/sombre automatique
 ```
 

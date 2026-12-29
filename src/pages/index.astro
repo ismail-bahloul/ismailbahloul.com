@@ -3,14 +3,16 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base
+  lang="fr"
   title="Ismaïl Bahloul"
   ogTitle="Ismaïl Bahloul, ingénieur systèmes Linux & DevOps"
   description="Ingénieur indépendant. J'automatise les tâches répétitives, je m'occupe de serveurs Linux et je fais du logiciel libre."
 >
-  <img class="logo" src="/logo-white.svg" alt="" width="40" height="40" />
-
-  <h1>Ismaïl Bahloul</h1>
-  <p class="role">Ingénieur systèmes Linux &amp; DevOps</p>
+  <header class="identity">
+    <img class="logo" src="/logo-white.svg" alt="" width="64" height="64" />
+    <h1>Ismaïl Bahloul</h1>
+    <p class="role">Ingénieur systèmes Linux &amp; DevOps</p>
+  </header>
 
   <div class="profile">
     <p>
@@ -26,6 +28,11 @@ import Base from "../layouts/Base.astro";
     <p>
       J'ai fait ma dernière année d'études en alternance à l'Assurance Maladie,
       comme ingénieur infrastructure, sur Windows Server et Active Directory.
+    </p>
+
+    <p>
+      Je travaille en français et en anglais, et je tiens une conversation en
+      arabe.
     </p>
 
     <p class="more"><a href="/cv.pdf">Voir mon CV</a></p>
@@ -52,12 +59,11 @@ import Base from "../layouts/Base.astro";
     </ul>
 
     <p class="more"><a href="https://github.com/ismail-bahloul">Voir tous mes projets</a></p>
-
-    <p>Un projet, une question ? Écrivez-moi :</p>
-
-    <ul>
-      <li><a href="mailto:ismail@ismailbahloul.com">ismail@ismailbahloul.com</a></li>
-      <li><a href="https://www.linkedin.com/in/ismail-bahloul">LinkedIn</a></li>
-    </ul>
   </div>
+
+  <footer class="contact">
+    <p>Un projet, une question ? Écrivez-moi :</p>
+    <p><a href="mailto:ismail@ismailbahloul.com">ismail@ismailbahloul.com</a></p>
+    <p><a href="https://www.linkedin.com/in/ismail-bahloul">LinkedIn</a></p>
+  </footer>
 </Base>

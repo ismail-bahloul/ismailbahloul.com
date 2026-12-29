@@ -52,21 +52,46 @@ body {
   padding: clamp(56px, 12vh, 120px) 24px 72px;
 }
 
-/* --- marque -------------------------------------------------------------- */
+/* --- langue -------------------------------------------------------------- */
 
-.logo {
+.lang {
+  display: flex;
+  gap: 14px;
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 0.9rem;
+}
+
+.lang a {
   display: block;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 40px;
-  user-select: none;
+  padding: 4px 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang a:hover,
+.lang a[aria-current] {
+  color: var(--fg);
 }
 
 /* --- identité ------------------------------------------------------------ */
 
+.identity {
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 28px;
+  user-select: none;
+}
+
 h1 {
   margin: 0;
-  font-size: 1.7rem;
+  font-size: 2rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -80,12 +105,17 @@ h1 {
 
 /* --- profil -------------------------------------------------------------- */
 
+/* L'en-tête et le contact sont centrés ; le texte reste aligné à gauche,
+   plus facile à lire. */
 .profile {
-  margin-top: 44px;
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid var(--hair);
 }
 
 .profile p {
   margin: 0 0 20px;
+  text-wrap: pretty;
 }
 
 .profile ul {
@@ -111,14 +141,31 @@ h1 {
   margin-bottom: 0;
 }
 
-.profile a {
+/* --- contact ------------------------------------------------------------- */
+
+.contact {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--hair);
+  text-align: center;
+}
+
+.contact p {
+  margin: 0 0 6px;
+}
+
+/* --- liens --------------------------------------------------------------- */
+
+.profile a,
+.contact a {
   text-decoration: underline;
   text-decoration-color: var(--muted);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
-.profile a:hover {
+.profile a:hover,
+.contact a:hover {
   text-decoration-color: var(--fg);
 }
 
@@ -139,7 +186,11 @@ a {
     padding-inline: 20px;
   }
 
+  .lang {
+    right: 20px;
+  }
+
   h1 {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
   }
 }

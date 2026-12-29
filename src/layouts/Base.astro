@@ -2,12 +2,34 @@
 import "../styles/global.css";
 
 interface Props {
+  lang: "fr" | "en";
   title: string;
   description: string;
   ogTitle?: string;
 }
 
-const { title, description, ogTitle = title } = Astro.props;
+const { lang, title, description, ogTitle = title } = Astro.props;
+
+const locales = {
+  fr: {
+    path: "/",
+    label: "Français",
+    og: "fr_FR",
+    job: "Ingénieur systèmes Linux & DevOps",
+    imageAlt: "Ismaïl Bahloul — ingénieur systèmes Linux & DevOps",
+    automation: "Automatisation",
+  },
+  en: {
+    path: "/en/",
+    label: "English",
+    og: "en_US",
+    job: "Linux systems & DevOps engineer",
+    imageAlt: "Ismaïl Bahloul — Linux systems & DevOps engineer",
+    automation: "Automation",
+  },
+};
+const t = locales[lang];
+const alt = locales[lang === "fr" ? "en" : "fr"];
 
 const SITE = "https://ismailbahloul.com";
 const canonical = new URL(Astro.url.pathname, SITE).toString();
@@ -16,7 +38,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Ismaïl Bahloul",
-  jobTitle: "Ingénieur systèmes Linux & DevOps",
+  jobTitle: t.job,
   url: SITE,
   email: "mailto:ismail@ismailbahloul.com",
   alumniOf: {
@@ -31,7 +53,7 @@ const jsonLd = {
     "Linux",
     "Active Directory",
     "DevOps",
-    "Automatisation",
+    t.automation,
     "Docker",
     "CI/CD",
     "C",
@@ -42,13 +64,16 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={`${SITE}/`} />
+    <link rel="alternate" hreflang="en" href={`${SITE}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${SITE}/en/`} />
     <meta name="theme-color" content="#0b0b0b" />
     <link rel="icon" href="/favicon.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -56,14 +81,15 @@ const jsonLd = {
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ismaïl Bahloul" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={t.og} />
+    <meta property="og:locale:alternate" content={alt.og} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={`${SITE}/og.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ismaïl Bahloul — ingénieur systèmes Linux & DevOps" />
+    <meta property="og:image:alt" content={t.imageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
@@ -74,6 +100,22 @@ const jsonLd = {
   </head>
 
   <body>
+    <nav class="lang">
+      {
+        (["fr", "en"] as const).map((code) => (
+          <a
+            href={locales[code].path}
+            lang={code}
+            hreflang={code}
+            aria-label={locales[code].label}
+            aria-current={code === lang ? "page" : undefined}
+          >
+            {code.toUpperCase()}
+          </a>
+        ))
+      }
+    </nav>
+
     <main class="page">
       <slot />
     </main>
