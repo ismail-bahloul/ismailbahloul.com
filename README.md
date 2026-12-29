@@ -25,6 +25,7 @@ npm run preview  # sert dist/ localement
 ```text
 ├── public/
 │   ├── cv.pdf              # CV publié (voir plus bas)
+│   ├── cv-en.pdf           # le même, en anglais
 │   ├── _headers            # en-têtes de sécurité
 │   ├── _redirects          # anciennes URLs (/projets, /cv) → 301
 │   ├── logo.svg            # logo, version encre
@@ -66,6 +67,7 @@ Le PDF vient du pipeline `job-applier` (RenderCV), pas de ce repo :
 ```bash
 # dans job-applier
 ./job publish     # rend profiles/generaliste/cv.yaml sans téléphone et copie le PDF ici
+./job publish generaliste-en   # idem en anglais, vers cv-en.pdf
 ```
 
 Puis commit + push, et le site se reconstruit.

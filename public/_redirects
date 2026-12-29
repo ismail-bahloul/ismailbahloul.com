@@ -2,6 +2,8 @@
 /projets/*  /         301
 /cv         /cv.pdf   301
 /cv/        /cv.pdf   301
+/en/cv      /cv-en.pdf  301
+/en/cv/     /cv-en.pdf  301
 
 # One-line dotfiles bootstrap. The script lives in the dotfiles repo and is
 # always the latest main; drop the pipe to read it first.
